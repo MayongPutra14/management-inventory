@@ -1,12 +1,12 @@
 import dotenv from "dotenv";
 
-const environtment = process.env.NODE_ENV || "development";
+const environment = process.env.NODE_ENV || "development";
 
 dotenv.config({
-  path: `.env.${environtment}`,
+  path: `.env.${environment}`,
 });
 
 export const env = {
-  nodeEnv: environtment,
+  nodeEnv: environment,
   port: Number(process.env.PORT || 5000),
 };

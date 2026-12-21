@@ -12,7 +12,7 @@ app.use(express.json());
 
 // register the initial endpoint
 
-app.get("/api/healt", (req, res) => {
+app.get("/api/health", (req, res) => {
   res.status(200).json({
     status: "success",
     message: "Server is running",
