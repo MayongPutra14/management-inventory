@@ -4,7 +4,8 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import { notFoundMiddleware } from "./middlewares/notFound.middleware.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
-
+// REGISTER AUTH ROUTES
+import authRoutes from "./features/auth/auth.routes.js";
 const app = express();
 
 // register request middleware
@@ -19,6 +20,9 @@ app.get("/api/health", (req, res) => {
     message: "Server is running",
   });
 });
+
+// mount authentication routes
+app.use("/api/auth", authRoutes);
 
 // register fallback and error middleware
 app.use(notFoundMiddleware);
